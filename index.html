@@ -1,0 +1,478 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;sha256-jLKa29yMtWiQ+CsZ/9FaaWuU2QlSIZEl6na+BAwqJmk=&#39;; style-src &#39;sha256-XLCTV7jtm5kiy8c62KkDU7KaWIiReaI1jVsyqOCfcyU=&#39;; img-src &#39;none&#39;; connect-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;; object-src &#39;none&#39;"><title>创建单位后移动完整GUI示例 · KKWE答疑</title><style>:root{color-scheme:light;--paper:#f7f8f5;--ink:#203b34;--muted:#57695e;--line:#d9e1da;--accent:#217255;--warn:#75521a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}header{background:#e7eee7;border-bottom:1px solid var(--line);padding:28px max(20px,calc((100vw - 1080px)/2))}header small{letter-spacing:.13em;font-weight:700}h1{font-size:clamp(24px,4vw,38px);line-height:1.35;margin:12px 0;overflow-wrap:anywhere}main{max-width:1120px;margin:auto;padding:24px 20px;display:grid;grid-template-columns:205px minmax(0,1fr);gap:32px}nav{position:sticky;top:20px;align-self:start;font-size:14px}nav a{display:block;padding:7px;color:var(--ink);text-decoration:none;border-left:3px solid var(--line);overflow-wrap:anywhere}nav a:hover{border-color:var(--accent)}article{min-width:0}h2{font-size:21px}h3{font-size:17px}button{font:inherit;background:white;border:1px solid #98aea1;border-radius:6px;padding:9px 13px;cursor:pointer;color:var(--ink)}button:hover{background:#e6f1e9}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b5781d;outline-offset:3px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.notice{border-left:4px solid #bf8f43;background:#fff6e4;padding:12px 16px;color:var(--warn)}.summary{white-space:pre-wrap;overflow-wrap:anywhere}details{border:1px solid var(--line);border-radius:7px;background:white;margin:14px 0}summary{padding:13px;font-weight:700;cursor:pointer;overflow-wrap:anywhere}.source{padding:0 14px 12px}.source>p{font-size:14px;color:var(--muted);overflow-wrap:anywhere}.block{border:0;border-top:1px solid var(--line);border-radius:0}.block summary{font-size:14px;padding:9px 0}pre{font:14px/1.65 Consolas,"Cascadia Mono","Microsoft YaHei",monospace;white-space:pre;overflow-x:auto;max-width:100%;background:#f2f5f1;border-left:3px solid #7ea48a;margin:0;padding:14px;tab-size:2}code{overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding:20px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}.badge{display:inline-block;padding:2px 8px;border-radius:4px;background:#f6edcf;font-size:13px}.disabled-note{color:var(--muted);font-size:14px}#status{min-height:1.7em;color:var(--accent)}@media(max-width:700px){main{display:block;padding:18px 12px}nav{position:static;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:6px}nav a{border-left:0;border-bottom:2px solid var(--line);max-width:100%}header{padding:22px 16px}pre{font-size:13px}button{min-height:44px}}@media print{nav,.toolbar,.feedback,#status{display:none}main{display:block;padding:0}details{break-inside:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}body{background:white}header{padding:0}details>summary{list-style:none}}</style></head><body><header><small>KKWE / 触发答疑手册</small><h1>创建单位后移动完整GUI示例</h1><span class="badge">固定GUI示例 · 目标地图未验证</span><p>变量、参数和分支保留在完整正文中。无需在群里逐页取回。</p></header><main><nav aria-label="答案目录"><a href="#answer">先看答复</a><a href="#source0">来源1 · 创建单位后移动：六变量、两棵完整GUI树</a><a href="#feedback">反馈说明</a></nav><article><section id="answer"><h2>答复与边界</h2><div class="notice">资料与示例不等于你的地图已验证。<br>节点定义不是完整功能方案；信息不足时需要补充事件、条件、动作和版本。</div><p class="summary">已匹配固定GUI示例。变量、完整触发树、参数与限制见下方全文；这不是对你的原图故障的诊断。来源保留历史分页说明，本页可直接展开阅读全文。</p><div class="toolbar"><button id="expand">展开全部</button><button id="collapse">收起全部</button><button id="copyall">复制完整答案</button><button id="download">下载全文 TXT</button><a href="./answer.txt" download="KKWE-answer.txt">备用：打开全文TXT</a><button id="print">打印 / 保存 PDF</button></div><p id="status" role="status" aria-live="polite"></p></section><details id="source0" open><summary>来源1 · 创建单位后移动：六变量、两棵完整GUI树</summary><div class="source"><p>完整GUI示例 · 本地固定单玩家演示；非原图诊断；仅文本<br>原来源本轮复核：已复核文件内容（非运行验证）</p><details class="block" open><summary>正文与适用条件</summary><button data-copy="text0-0">复制本节</button><pre id="text0-0" tabindex="0">【创建单位后移动：完整纯GUI固定示例 v20261117-01】
+
+先说明：这是War3/KKWE的单玩家、单个最新单位演示，不是对你的原图故障的诊断，也不是通用自动生成方案。仅提供文本，未发送地图附件。必须按页码顺序读完全部页，不能只照搭摘要或局部动作。
+
+</pre></details><details class="block" open><summary>【环境与证据边界】</summary><button data-copy="text0-1">复制本节</button><pre id="text0-1" tabindex="0">【环境与证据边界】
+
+本例使用步兵hfoo、玩家1、固定起点(-256,0)和目标(256,0)，仅玩家1精确输入-gmove/-gcheck。坐标需可通行；单位可移动且未暂停，其它触发不干预。本地保存、重开GUI、原生脚本和PJASS解析记录只支持本演示的相应证据层；不自动证明你的目标图兼容、能到达或问题已解决。本地游戏演示已另行观察，也不等于目标图已验证。KKWE完整软件版本未据此确定；安装路径或地图version不能当软件版本。
+
+节点中文是当前安装文本标题加参数解释；“精确匹配”“移动”为键含义，不保证每版菜单逐字相同。[R]为节点标题的一部分。主逻辑直接保存新建单位返回值，不使用“最后创建单位”或“触发单位”。无外部扩展、无自定义脚本、无定时器和等待。
+
+</pre></details><details class="block" open><summary>【2. 依赖与六个变量（全部全局、非数组）】</summary><button data-copy="text0-2">复制本节</button><pre id="text0-2" tabindex="0">【2. 依赖与六个变量（全部全局、非数组）】
+
+变量名：MoveDemoUnit
+GUI类型/内部类型：单位 / unit
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本null
+本树用途与使用前赋值：保存CreateUnitAtLoc返回的本次单位；第一次创建前不引用；后续-gmove删除该旧实例
+
+变量名：MoveDemoStart
+GUI类型/内部类型：点 / location
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本null
+本树用途与使用前赋值：每次-gmove赋坐标(-256,0)，创建与镜头使用后清除
+
+变量名：MoveDemoTarget
+GUI类型/内部类型：点 / location
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本null
+本树用途与使用前赋值：-gmove和有效-gcheck各自重新创建(256,0)，各自使用后清除，绝不跨事件复用已释放点
+
+变量名：MoveDemoCurrent
+GUI类型/内部类型：点 / location
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本null
+本树用途与使用前赋值：有效-gcheck读取最新单位位置，距离计算后清除
+
+变量名：MoveDemoDistance
+GUI类型/内部类型：实数 / real
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本0
+本树用途与使用前赋值：有效-gcheck每次先写入两点间距，再比较与显示
+
+变量名：MoveDemoHasUnit
+GUI类型/内部类型：布尔 / boolean
+GUI回读设置与保存后脚本初值：明确勾选初值false；保存脚本false
+本树用途与使用前赋值：初次-gcheck走“先创建”分支；创建后置true，重复-gmove据此删除上次单位
+
+- GUI回读空字符串仍不代表勾选了自定义初值；现已读保存脚本globals证实unit及3个location均null、real=0、boolean=false，InitGlobals再次赋real=0和boolean=false。main按InitGlobals→InitCustomTriggers顺序初始化，HasUnit在首次聊天前为false。
+
+- 实际变量列表另有3个自动生成的触发句柄变量，不计为本机制6个手工业务变量；现存“简介”触发不属于下述两树。
+
+- 两触发均enabled=true、initially_off=false（规范），不是地图初始化运行；无触发级条件，无循环、无等待、无定时器、自定义代码或外部扩展函数。
+
+- 单位原始码hfoo为步兵（主管此前对象信息核验）；本说明未改对象数据。创建数量为一次CreateUnitAtLoc的一个返回单位，不存在额外数量参数。玩家来自本次聊天事件GetTriggerPlayer，不是GetTriggerUnit。
+
+- 两坐标须在可通行范围内；单位未暂停且具有可用移速，起点目标没有阻挡，运行中其他触发不干预此演示实例。独立演示已有未创建守卫、首次及一次替换后到达的有限单机证据；本段前提在你的目标图仍须重新验证，不代表严格负例/联机/4秒时限已测。
+
+</pre></details><details class="block" open><summary>【3. 触发一：MoveDemo_CreateAndMove（创建并发出移动）】</summary><button data-copy="text0-3">复制本节</button><pre id="text0-3" tabindex="0">【3. 触发一：MoveDemo_CreateAndMove（创建并发出移动）】
+
+以下完整树按实际节点顺序展开；括号中保留内部键。空Else明确保留；所有无参调用均标“无参数”。
+
+MoveDemo_CreateAndMove [启用；非自定义脚本；非初始关闭]
+├─事件
+│ └─输入聊天信息 (TriggerRegisterPlayerChatEvent)
+│   ├─玩家：玩家1 (Player00 / Player(0))
+│   ├─文本：&quot;-gmove&quot;
+│   └─过滤方式：精确匹配 (ChatMatchTypeExact，含义解释)
+├─条件
+│ └─空（没有触发级条件）
+└─动作（按以下顺序）
+
+  ├─1. If / Then / Else (多项功能) (IfThenElseMultiple)
+  │ ├─If - 所有条件
+  │ │ └─布尔表达式 (OperatorCompareBoolean)
+  │ │   ├─表达式A：MoveDemoHasUnit
+  │ │   ├─运算符：等于 (OperatorEqualENE / ==)
+  │ │   └─表达式B：true
+  │ ├─Then - 动作
+  │ │ └─删除 (RemoveUnit)
+  │ │   └─单位：MoveDemoUnit
+  │ └─Else - 动作：空
+
+  ├─2. 设置变量 (SetVariable)
+  │ ├─变量：MoveDemoStart
+  │ └─值：坐标点 (Location)
+  │   ├─X：-256.00
+  │   └─Y：0.00
+
+  ├─3. 设置变量 (SetVariable)
+  │ ├─变量：MoveDemoTarget
+  │ └─值：坐标点 (Location)
+  │   ├─X：256.00
+  │   └─Y：0.00
+
+  ├─4. 设置变量 (SetVariable)
+  │ ├─变量：MoveDemoUnit
+  │ └─值：新建单位(指定点) [R] (CreateUnitAtLoc，返回unit)
+  │   ├─玩家：触发玩家 (GetTriggerPlayer；无参数)
+  │   ├─单位类型：步兵 [hfoo]
+  │   ├─点：MoveDemoStart
+  │   └─面向角度：0.00度
+
+  ├─5. 设置变量 (SetVariable)
+  │ ├─变量：MoveDemoHasUnit
+  │ └─值：true
+
+  ├─6. 发布命令(指定点) (IssuePointOrderLoc)
+  │ ├─单位：MoveDemoUnit
+  │ ├─命令：移动 (UnitOrderMove，含义解释)
+  │ └─目标点：MoveDemoTarget
+
+  ├─7. 平移镜头(指定玩家)(限时) (PanCameraToTimedLocForPlayer)
+  │ ├─玩家：触发玩家 (GetTriggerPlayer；无参数)
+  │ ├─点：MoveDemoStart
+  │ └─持续时间：0.00秒
+
+  ├─8. 清除点 [R] (RemoveLocation)
+  │ └─点：MoveDemoStart
+
+  ├─9. 清除点 [R] (RemoveLocation)
+  │ └─点：MoveDemoTarget
+
+  └─10. 对玩家组显示文本消息(自动限时) (DisplayTextToForce)
+    ├─玩家组：所有玩家 (GetPlayersAll；无参数)
+    └─文字：静态字符串（实际回读TRIGSTR_003；已由保存后WTS核对展开）
+      &quot;MOVE_DEMO: issued move. Wait 4 seconds, then type -gcheck. Repeating -gmove replaces the previous demo unit.&quot;
+
+- 提示中文含义：已发移动命令；请玩家等待约4秒再输入-gcheck；重复-gmove会替换先前演示单位。树内没有等待4秒动作，也没有4秒后自动检查的定时器。
+
+- 每次-gmove最先删除上次MoveDemoUnit，然后创建新单位并把返回值直接绑定，之后下令。不是保留旧单位再同时管理两个，不使用“最后创建单位”。
+
+- 镜头只用于帮助观察起点；持续0秒不等于跟随单位，也不保证目标进入视野。下令与创建不应套进本地玩家专属分支。
+
+</pre></details><details class="block" open><summary>【4. 触发二：MoveDemo_CheckArrival（检查最新单位当前距离）】</summary><button data-copy="text0-4">复制本节</button><pre id="text0-4" tabindex="0">【4. 触发二：MoveDemo_CheckArrival（检查最新单位当前距离）】
+
+MoveDemo_CheckArrival [启用；非自定义脚本；非初始关闭]
+├─事件
+│ └─输入聊天信息 (TriggerRegisterPlayerChatEvent)
+│   ├─玩家：玩家1 (Player00 / Player(0))
+│   ├─文本：&quot;-gcheck&quot;
+│   └─过滤方式：精确匹配 (ChatMatchTypeExact，含义解释)
+├─条件
+│ └─空（没有触发级条件）
+└─动作
+
+  └─If / Then / Else (多项功能) (IfThenElseMultiple)
+    ├─If - 所有条件
+    │ └─布尔表达式 (OperatorCompareBoolean)
+    │   ├─表达式A：MoveDemoHasUnit
+    │   ├─运算符：等于 (OperatorEqualENE / ==)
+    │   └─表达式B：true
+    ├─Then - 动作（按以下顺序）
+    │ ├─1. 设置变量 (SetVariable)
+    │ │ ├─变量：MoveDemoCurrent
+    │ │ └─值：单位位置 (GetUnitLoc)
+    │ │   └─单位：MoveDemoUnit
+    │ ├─2. 设置变量 (SetVariable)
+    │ │ ├─变量：MoveDemoTarget
+    │ │ └─值：坐标点 (Location)
+    │ │   ├─X：256.00
+    │ │   └─Y：0.00
+    │ ├─3. 设置变量 (SetVariable)
+    │ │ ├─变量：MoveDemoDistance
+    │ │ └─值：两点间距 (DistanceBetweenPoints)
+    │ │   ├─第一个点：MoveDemoCurrent
+    │ │   └─第二个点：MoveDemoTarget
+    │ ├─4. If / Then / Else (多项功能) (IfThenElseMultiple)
+    │ │ ├─If - 所有条件
+    │ │ │ └─实数比较 (OperatorCompareReal；title为“实数”)
+    │ │ │   ├─第一个值：MoveDemoDistance
+    │ │ │   ├─运算符：小于或等于 (OperatorLessEq / &lt;=)
+    │ │ │   └─第二个值：64.00
+    │ │ ├─Then - 动作
+    │ │ │ └─对玩家组显示文本消息(自动限时) (DisplayTextToForce)
+    │ │ │   ├─玩家组：所有玩家 (GetPlayersAll；无参数)
+    │ │ │   └─文字：连接字符串 Lv2 (OperatorString)
+    │ │ │     ├─字符串1：&quot;MOVE_DEMO PASS distance=&quot;
+    │ │ │     └─字符串2：转换实数为字符串 (R2S)
+    │ │ │       └─实数：MoveDemoDistance
+    │ │ └─Else - 动作
+    │ │   └─对玩家组显示文本消息(自动限时) (DisplayTextToForce)
+    │ │     ├─玩家组：所有玩家 (GetPlayersAll；无参数)
+    │ │     └─文字：连接字符串 Lv2 (OperatorString)
+    │ │       ├─字符串1：&quot;MOVE_DEMO NOT_ARRIVED distance=&quot;
+    │ │       └─字符串2：转换实数为字符串 (R2S)
+    │ │         └─实数：MoveDemoDistance
+    │ ├─5. 清除点 [R] (RemoveLocation)
+    │ │ └─点：MoveDemoCurrent
+    │ └─6. 清除点 [R] (RemoveLocation)
+    │   └─点：MoveDemoTarget
+    └─Else - 动作
+      └─对玩家组显示文本消息(自动限时) (DisplayTextToForce)
+        ├─玩家组：所有玩家 (GetPlayersAll；无参数)
+        └─文字：静态字符串（实际回读TRIGSTR_004；已由保存后WTS核对展开）
+          &quot;MOVE_DEMO: first type -gmove.&quot;
+
+- 外层Else中文含义：请先输入-gmove。本分支不读取单位、不创建点、不算距离，也没有清理未创建点。
+
+- 外层Then的两次清点在内层If之后，故内层PASS/NOT_ARRIVED两个分支都会清理这两个本次新点。显示用的距离是实数，不依赖之后已释放的点。
+
+- 没有到点事件、寻路轨迹记录、存活检查、命令状态检查或自动重发移动；-gcheck只是读取当前单位位置。
+
+</pre></details><details class="block" open><summary>【5. 生命周期、边界与本次相较旧草案的变化】</summary><button data-copy="text0-5">复制本节</button><pre id="text0-5" tabindex="0">【5. 生命周期、边界与本次相较旧草案的变化】
+
+1. 单位身份：直接保存CreateUnitAtLoc返回值，避免依赖全局“最后创建单位”；这是原数据库ID1212/JASS3902及GUI案例242/410支持的返回绑定结构，但本题双触发是新增设计，不是原案例整套照搬。
+
+2. 实例策略：第一次HasUnit=false不删；创建后置true；第二次-gmove删旧再建、覆盖MoveDemoUnit。旧单位被删除，不会留下尸体。不是每玩家数组、单位组或并发多实例方案；不要承诺旧单位仍继续受本模块管理。
+
+3. 点策略：每个-gmove创建2点并清除2点；每个HasUnit=true的-gcheck创建当前点与目标点并清除2点。HasUnit=false的-gcheck不创建点。没有新增区域或自建玩家组，不添加DestroyForce(GetPlayersAll())。静态清点匹配不等于已实测无内存泄漏。
+
+4. 已清除的点变量并未在实际树中设为空；本说明不补加节点。安全使用依赖每次先重新赋点、当前树无等待、其它触发不读取这些已释放点。
+
+5. HasUnit表示本模块曾执行创建后的标记，并不等价于创建返回非空/单位还存活/还存在。若创建失败、外部删除或杀死单位，这两树没有错误分支；创建期间由其它触发重入、全局变量争用也未设计防护。本例不应直接升格为生产系统。
+
+6. PASS distance&lt;=64仅表示输入-gcheck时单位位置距固定点(256,0)不超过64；未检查起点、运动持续时间、轨迹、命令是否真正被执行、是否被瞬移。NOT_ARRIVED同样不能单独判定代码错：可能太早检查、阻路、暂停、移速或其他触发干扰。
+
+7. 指令注册仅P1精确-gmove/-gcheck；-gmoveX、-gcheckX或P2输入不属于此事件。文本向所有玩家显示不意味着所有玩家都能触发。联机同步未由本专员实测。
+
+</pre></details><details class="block" open><summary>【应自行核验的操作顺序】</summary><button data-copy="text0-6">复制本节</button><pre id="text0-6" tabindex="0">【应自行核验的操作顺序】
+
+1. 建立全部六个全局非数组变量和两棵启用触发，逐参数核对；从最终GUI重新生成脚本并编译，不以抄录文本代替。
+
+2. 首次输入-gcheck应提示先创建；输入-gmove观察起点和移动过程，再约4秒后输入-gcheck。树内没有自动等待和自动检测。
+
+3. 重复-gmove应删除旧实例并检查新实例；-gmoveX/-gcheckX不应触发。当前演示仅一个玩家槽，玩家2和双人联机不能在该夹具直接验收。
+
+4. PASS只证明检查时刻距离&lt;=64，不证明起点、耗时、移动轨迹或没有瞬移；NOT_ARRIVED先区分太早检查、阻路、暂停、移速或其它触发干预。
+
+5. 未覆盖创建失败、外部移除/死亡、重入、全局争用、并发多单位、联机；若需求不同请提供实际版本及完整触发，不能套用本例得出故障结论。
+
+全文结束。仅完整示例文本；本地游戏已测不等于目标地图已测，不表示附件已投递或作者问题已解决。</pre></details><p>文档修订 <code>df925d426683547d10e90aa81349ed1460f05b6948255a685dd8c76f515ad123</code><br>来源快照 <code>e1de4525fb14489c52b655128f9f6327a2af08bce8680027a84336909688b581</code></p></div></details><section id="feedback" class="feedback"><h2>这个答案有帮助吗？</h2><p>可反馈“有帮助”或“没帮助”，也可以指出缺少的节点、参数或不适用条件。</p><p class="disabled-note">这是固定示例：反馈提交尚未接入，没有发送或保存评价。上线后将绑定本答案版本与提问者身份；“有帮助”不代表地图问题已解决。</p></section></article></main><footer>固定GUI示例 · 展示与下载试用；不代表群机器人已接通<br>答案版本 5a8e08373b9184880d6a6047cb07332cd3f8542bc6b6b848443e607754fbd805 · 2026-11-18T07:59:20.086Z<br>这是GUI说明文档，不是可导入KKWE的触发文件。</footer><pre id="fulltext" hidden>创建单位后移动完整GUI示例
+
+答案版本：5a8e08373b9184880d6a6047cb07332cd3f8542bc6b6b848443e607754fbd805
+
+生成时间：2026-11-18T07:59:20.086Z
+
+注意：资料与示例不等于你的地图已验证。
+节点定义不是完整功能方案；信息不足时需要补充事件、条件、动作和版本。
+
+已匹配固定GUI示例。变量、完整触发树、参数与限制见下方全文；这不是对你的原图故障的诊断。来源保留历史分页说明，本页可直接展开阅读全文。
+
+
+【来源1】创建单位后移动：六变量、两棵完整GUI树
+类型：完整GUI示例
+范围：本地固定单玩家演示；非原图诊断；仅文本
+文档修订：df925d426683547d10e90aa81349ed1460f05b6948255a685dd8c76f515ad123
+快照：e1de4525fb14489c52b655128f9f6327a2af08bce8680027a84336909688b581
+
+【创建单位后移动：完整纯GUI固定示例 v20261117-01】
+
+先说明：这是War3/KKWE的单玩家、单个最新单位演示，不是对你的原图故障的诊断，也不是通用自动生成方案。仅提供文本，未发送地图附件。必须按页码顺序读完全部页，不能只照搭摘要或局部动作。
+
+【环境与证据边界】
+
+本例使用步兵hfoo、玩家1、固定起点(-256,0)和目标(256,0)，仅玩家1精确输入-gmove/-gcheck。坐标需可通行；单位可移动且未暂停，其它触发不干预。本地保存、重开GUI、原生脚本和PJASS解析记录只支持本演示的相应证据层；不自动证明你的目标图兼容、能到达或问题已解决。本地游戏演示已另行观察，也不等于目标图已验证。KKWE完整软件版本未据此确定；安装路径或地图version不能当软件版本。
+
+节点中文是当前安装文本标题加参数解释；“精确匹配”“移动”为键含义，不保证每版菜单逐字相同。[R]为节点标题的一部分。主逻辑直接保存新建单位返回值，不使用“最后创建单位”或“触发单位”。无外部扩展、无自定义脚本、无定时器和等待。
+
+【2. 依赖与六个变量（全部全局、非数组）】
+
+变量名：MoveDemoUnit
+GUI类型/内部类型：单位 / unit
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本null
+本树用途与使用前赋值：保存CreateUnitAtLoc返回的本次单位；第一次创建前不引用；后续-gmove删除该旧实例
+
+变量名：MoveDemoStart
+GUI类型/内部类型：点 / location
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本null
+本树用途与使用前赋值：每次-gmove赋坐标(-256,0)，创建与镜头使用后清除
+
+变量名：MoveDemoTarget
+GUI类型/内部类型：点 / location
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本null
+本树用途与使用前赋值：-gmove和有效-gcheck各自重新创建(256,0)，各自使用后清除，绝不跨事件复用已释放点
+
+变量名：MoveDemoCurrent
+GUI类型/内部类型：点 / location
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本null
+本树用途与使用前赋值：有效-gcheck读取最新单位位置，距离计算后清除
+
+变量名：MoveDemoDistance
+GUI类型/内部类型：实数 / real
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本0
+本树用途与使用前赋值：有效-gcheck每次先写入两点间距，再比较与显示
+
+变量名：MoveDemoHasUnit
+GUI类型/内部类型：布尔 / boolean
+GUI回读设置与保存后脚本初值：明确勾选初值false；保存脚本false
+本树用途与使用前赋值：初次-gcheck走“先创建”分支；创建后置true，重复-gmove据此删除上次单位
+
+- GUI回读空字符串仍不代表勾选了自定义初值；现已读保存脚本globals证实unit及3个location均null、real=0、boolean=false，InitGlobals再次赋real=0和boolean=false。main按InitGlobals→InitCustomTriggers顺序初始化，HasUnit在首次聊天前为false。
+
+- 实际变量列表另有3个自动生成的触发句柄变量，不计为本机制6个手工业务变量；现存“简介”触发不属于下述两树。
+
+- 两触发均enabled=true、initially_off=false（规范），不是地图初始化运行；无触发级条件，无循环、无等待、无定时器、自定义代码或外部扩展函数。
+
+- 单位原始码hfoo为步兵（主管此前对象信息核验）；本说明未改对象数据。创建数量为一次CreateUnitAtLoc的一个返回单位，不存在额外数量参数。玩家来自本次聊天事件GetTriggerPlayer，不是GetTriggerUnit。
+
+- 两坐标须在可通行范围内；单位未暂停且具有可用移速，起点目标没有阻挡，运行中其他触发不干预此演示实例。独立演示已有未创建守卫、首次及一次替换后到达的有限单机证据；本段前提在你的目标图仍须重新验证，不代表严格负例/联机/4秒时限已测。
+
+【3. 触发一：MoveDemo_CreateAndMove（创建并发出移动）】
+
+以下完整树按实际节点顺序展开；括号中保留内部键。空Else明确保留；所有无参调用均标“无参数”。
+
+MoveDemo_CreateAndMove [启用；非自定义脚本；非初始关闭]
+├─事件
+│ └─输入聊天信息 (TriggerRegisterPlayerChatEvent)
+│   ├─玩家：玩家1 (Player00 / Player(0))
+│   ├─文本：&quot;-gmove&quot;
+│   └─过滤方式：精确匹配 (ChatMatchTypeExact，含义解释)
+├─条件
+│ └─空（没有触发级条件）
+└─动作（按以下顺序）
+
+  ├─1. If / Then / Else (多项功能) (IfThenElseMultiple)
+  │ ├─If - 所有条件
+  │ │ └─布尔表达式 (OperatorCompareBoolean)
+  │ │   ├─表达式A：MoveDemoHasUnit
+  │ │   ├─运算符：等于 (OperatorEqualENE / ==)
+  │ │   └─表达式B：true
+  │ ├─Then - 动作
+  │ │ └─删除 (RemoveUnit)
+  │ │   └─单位：MoveDemoUnit
+  │ └─Else - 动作：空
+
+  ├─2. 设置变量 (SetVariable)
+  │ ├─变量：MoveDemoStart
+  │ └─值：坐标点 (Location)
+  │   ├─X：-256.00
+  │   └─Y：0.00
+
+  ├─3. 设置变量 (SetVariable)
+  │ ├─变量：MoveDemoTarget
+  │ └─值：坐标点 (Location)
+  │   ├─X：256.00
+  │   └─Y：0.00
+
+  ├─4. 设置变量 (SetVariable)
+  │ ├─变量：MoveDemoUnit
+  │ └─值：新建单位(指定点) [R] (CreateUnitAtLoc，返回unit)
+  │   ├─玩家：触发玩家 (GetTriggerPlayer；无参数)
+  │   ├─单位类型：步兵 [hfoo]
+  │   ├─点：MoveDemoStart
+  │   └─面向角度：0.00度
+
+  ├─5. 设置变量 (SetVariable)
+  │ ├─变量：MoveDemoHasUnit
+  │ └─值：true
+
+  ├─6. 发布命令(指定点) (IssuePointOrderLoc)
+  │ ├─单位：MoveDemoUnit
+  │ ├─命令：移动 (UnitOrderMove，含义解释)
+  │ └─目标点：MoveDemoTarget
+
+  ├─7. 平移镜头(指定玩家)(限时) (PanCameraToTimedLocForPlayer)
+  │ ├─玩家：触发玩家 (GetTriggerPlayer；无参数)
+  │ ├─点：MoveDemoStart
+  │ └─持续时间：0.00秒
+
+  ├─8. 清除点 [R] (RemoveLocation)
+  │ └─点：MoveDemoStart
+
+  ├─9. 清除点 [R] (RemoveLocation)
+  │ └─点：MoveDemoTarget
+
+  └─10. 对玩家组显示文本消息(自动限时) (DisplayTextToForce)
+    ├─玩家组：所有玩家 (GetPlayersAll；无参数)
+    └─文字：静态字符串（实际回读TRIGSTR_003；已由保存后WTS核对展开）
+      &quot;MOVE_DEMO: issued move. Wait 4 seconds, then type -gcheck. Repeating -gmove replaces the previous demo unit.&quot;
+
+- 提示中文含义：已发移动命令；请玩家等待约4秒再输入-gcheck；重复-gmove会替换先前演示单位。树内没有等待4秒动作，也没有4秒后自动检查的定时器。
+
+- 每次-gmove最先删除上次MoveDemoUnit，然后创建新单位并把返回值直接绑定，之后下令。不是保留旧单位再同时管理两个，不使用“最后创建单位”。
+
+- 镜头只用于帮助观察起点；持续0秒不等于跟随单位，也不保证目标进入视野。下令与创建不应套进本地玩家专属分支。
+
+【4. 触发二：MoveDemo_CheckArrival（检查最新单位当前距离）】
+
+MoveDemo_CheckArrival [启用；非自定义脚本；非初始关闭]
+├─事件
+│ └─输入聊天信息 (TriggerRegisterPlayerChatEvent)
+│   ├─玩家：玩家1 (Player00 / Player(0))
+│   ├─文本：&quot;-gcheck&quot;
+│   └─过滤方式：精确匹配 (ChatMatchTypeExact，含义解释)
+├─条件
+│ └─空（没有触发级条件）
+└─动作
+
+  └─If / Then / Else (多项功能) (IfThenElseMultiple)
+    ├─If - 所有条件
+    │ └─布尔表达式 (OperatorCompareBoolean)
+    │   ├─表达式A：MoveDemoHasUnit
+    │   ├─运算符：等于 (OperatorEqualENE / ==)
+    │   └─表达式B：true
+    ├─Then - 动作（按以下顺序）
+    │ ├─1. 设置变量 (SetVariable)
+    │ │ ├─变量：MoveDemoCurrent
+    │ │ └─值：单位位置 (GetUnitLoc)
+    │ │   └─单位：MoveDemoUnit
+    │ ├─2. 设置变量 (SetVariable)
+    │ │ ├─变量：MoveDemoTarget
+    │ │ └─值：坐标点 (Location)
+    │ │   ├─X：256.00
+    │ │   └─Y：0.00
+    │ ├─3. 设置变量 (SetVariable)
+    │ │ ├─变量：MoveDemoDistance
+    │ │ └─值：两点间距 (DistanceBetweenPoints)
+    │ │   ├─第一个点：MoveDemoCurrent
+    │ │   └─第二个点：MoveDemoTarget
+    │ ├─4. If / Then / Else (多项功能) (IfThenElseMultiple)
+    │ │ ├─If - 所有条件
+    │ │ │ └─实数比较 (OperatorCompareReal；title为“实数”)
+    │ │ │   ├─第一个值：MoveDemoDistance
+    │ │ │   ├─运算符：小于或等于 (OperatorLessEq / &lt;=)
+    │ │ │   └─第二个值：64.00
+    │ │ ├─Then - 动作
+    │ │ │ └─对玩家组显示文本消息(自动限时) (DisplayTextToForce)
+    │ │ │   ├─玩家组：所有玩家 (GetPlayersAll；无参数)
+    │ │ │   └─文字：连接字符串 Lv2 (OperatorString)
+    │ │ │     ├─字符串1：&quot;MOVE_DEMO PASS distance=&quot;
+    │ │ │     └─字符串2：转换实数为字符串 (R2S)
+    │ │ │       └─实数：MoveDemoDistance
+    │ │ └─Else - 动作
+    │ │   └─对玩家组显示文本消息(自动限时) (DisplayTextToForce)
+    │ │     ├─玩家组：所有玩家 (GetPlayersAll；无参数)
+    │ │     └─文字：连接字符串 Lv2 (OperatorString)
+    │ │       ├─字符串1：&quot;MOVE_DEMO NOT_ARRIVED distance=&quot;
+    │ │       └─字符串2：转换实数为字符串 (R2S)
+    │ │         └─实数：MoveDemoDistance
+    │ ├─5. 清除点 [R] (RemoveLocation)
+    │ │ └─点：MoveDemoCurrent
+    │ └─6. 清除点 [R] (RemoveLocation)
+    │   └─点：MoveDemoTarget
+    └─Else - 动作
+      └─对玩家组显示文本消息(自动限时) (DisplayTextToForce)
+        ├─玩家组：所有玩家 (GetPlayersAll；无参数)
+        └─文字：静态字符串（实际回读TRIGSTR_004；已由保存后WTS核对展开）
+          &quot;MOVE_DEMO: first type -gmove.&quot;
+
+- 外层Else中文含义：请先输入-gmove。本分支不读取单位、不创建点、不算距离，也没有清理未创建点。
+
+- 外层Then的两次清点在内层If之后，故内层PASS/NOT_ARRIVED两个分支都会清理这两个本次新点。显示用的距离是实数，不依赖之后已释放的点。
+
+- 没有到点事件、寻路轨迹记录、存活检查、命令状态检查或自动重发移动；-gcheck只是读取当前单位位置。
+
+【5. 生命周期、边界与本次相较旧草案的变化】
+
+1. 单位身份：直接保存CreateUnitAtLoc返回值，避免依赖全局“最后创建单位”；这是原数据库ID1212/JASS3902及GUI案例242/410支持的返回绑定结构，但本题双触发是新增设计，不是原案例整套照搬。
+
+2. 实例策略：第一次HasUnit=false不删；创建后置true；第二次-gmove删旧再建、覆盖MoveDemoUnit。旧单位被删除，不会留下尸体。不是每玩家数组、单位组或并发多实例方案；不要承诺旧单位仍继续受本模块管理。
+
+3. 点策略：每个-gmove创建2点并清除2点；每个HasUnit=true的-gcheck创建当前点与目标点并清除2点。HasUnit=false的-gcheck不创建点。没有新增区域或自建玩家组，不添加DestroyForce(GetPlayersAll())。静态清点匹配不等于已实测无内存泄漏。
+
+4. 已清除的点变量并未在实际树中设为空；本说明不补加节点。安全使用依赖每次先重新赋点、当前树无等待、其它触发不读取这些已释放点。
+
+5. HasUnit表示本模块曾执行创建后的标记，并不等价于创建返回非空/单位还存活/还存在。若创建失败、外部删除或杀死单位，这两树没有错误分支；创建期间由其它触发重入、全局变量争用也未设计防护。本例不应直接升格为生产系统。
+
+6. PASS distance&lt;=64仅表示输入-gcheck时单位位置距固定点(256,0)不超过64；未检查起点、运动持续时间、轨迹、命令是否真正被执行、是否被瞬移。NOT_ARRIVED同样不能单独判定代码错：可能太早检查、阻路、暂停、移速或其他触发干扰。
+
+7. 指令注册仅P1精确-gmove/-gcheck；-gmoveX、-gcheckX或P2输入不属于此事件。文本向所有玩家显示不意味着所有玩家都能触发。联机同步未由本专员实测。
+
+【应自行核验的操作顺序】
+
+1. 建立全部六个全局非数组变量和两棵启用触发，逐参数核对；从最终GUI重新生成脚本并编译，不以抄录文本代替。
+
+2. 首次输入-gcheck应提示先创建；输入-gmove观察起点和移动过程，再约4秒后输入-gcheck。树内没有自动等待和自动检测。
+
+3. 重复-gmove应删除旧实例并检查新实例；-gmoveX/-gcheckX不应触发。当前演示仅一个玩家槽，玩家2和双人联机不能在该夹具直接验收。
+
+4. PASS只证明检查时刻距离&lt;=64，不证明起点、耗时、移动轨迹或没有瞬移；NOT_ARRIVED先区分太早检查、阻路、暂停、移速或其它触发干预。
+
+5. 未覆盖创建失败、外部移除/死亡、重入、全局争用、并发多单位、联机；若需求不同请提供实际版本及完整触发，不能套用本例得出故障结论。
+
+全文结束。仅完整示例文本；本地游戏已测不等于目标地图已测，不表示附件已投递或作者问题已解决。</pre><script>"use strict";
+function statusText(s){document.getElementById("status").textContent=s;}
+async function copyText(text){try{await navigator.clipboard.writeText(text);statusText("已复制。");}catch{statusText("当前浏览器不允许自动复制，请选中正文复制，或下载全文。");}}
+function fullText(){return document.getElementById("fulltext").textContent;}
+document.getElementById("expand").onclick=()=>{document.querySelectorAll("details").forEach(e=>e.open=true);};
+document.getElementById("collapse").onclick=()=>{document.querySelectorAll("details").forEach(e=>e.open=false);};
+document.getElementById("copyall").onclick=()=>copyText(fullText());
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText(document.getElementById(b.dataset.copy).textContent));
+document.getElementById("download").onclick=()=>{const u=URL.createObjectURL(new Blob([fullText()],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="KKWE-answer.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);statusText("已准备完整文本下载；这是说明文档，不是可导入地图。");};
+document.getElementById("print").onclick=()=>{document.querySelectorAll("details").forEach(e=>e.open=true);window.print();};</script></body></html>

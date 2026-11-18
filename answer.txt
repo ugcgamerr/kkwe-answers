@@ -1,0 +1,244 @@
+创建单位后移动完整GUI示例
+
+答案版本：5a8e08373b9184880d6a6047cb07332cd3f8542bc6b6b848443e607754fbd805
+
+生成时间：2026-11-18T07:59:20.086Z
+
+注意：资料与示例不等于你的地图已验证。
+节点定义不是完整功能方案；信息不足时需要补充事件、条件、动作和版本。
+
+已匹配固定GUI示例。变量、完整触发树、参数与限制见下方全文；这不是对你的原图故障的诊断。来源保留历史分页说明，本页可直接展开阅读全文。
+
+
+【来源1】创建单位后移动：六变量、两棵完整GUI树
+类型：完整GUI示例
+范围：本地固定单玩家演示；非原图诊断；仅文本
+文档修订：df925d426683547d10e90aa81349ed1460f05b6948255a685dd8c76f515ad123
+快照：e1de4525fb14489c52b655128f9f6327a2af08bce8680027a84336909688b581
+
+【创建单位后移动：完整纯GUI固定示例 v20261117-01】
+
+先说明：这是War3/KKWE的单玩家、单个最新单位演示，不是对你的原图故障的诊断，也不是通用自动生成方案。仅提供文本，未发送地图附件。必须按页码顺序读完全部页，不能只照搭摘要或局部动作。
+
+【环境与证据边界】
+
+本例使用步兵hfoo、玩家1、固定起点(-256,0)和目标(256,0)，仅玩家1精确输入-gmove/-gcheck。坐标需可通行；单位可移动且未暂停，其它触发不干预。本地保存、重开GUI、原生脚本和PJASS解析记录只支持本演示的相应证据层；不自动证明你的目标图兼容、能到达或问题已解决。本地游戏演示已另行观察，也不等于目标图已验证。KKWE完整软件版本未据此确定；安装路径或地图version不能当软件版本。
+
+节点中文是当前安装文本标题加参数解释；“精确匹配”“移动”为键含义，不保证每版菜单逐字相同。[R]为节点标题的一部分。主逻辑直接保存新建单位返回值，不使用“最后创建单位”或“触发单位”。无外部扩展、无自定义脚本、无定时器和等待。
+
+【2. 依赖与六个变量（全部全局、非数组）】
+
+变量名：MoveDemoUnit
+GUI类型/内部类型：单位 / unit
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本null
+本树用途与使用前赋值：保存CreateUnitAtLoc返回的本次单位；第一次创建前不引用；后续-gmove删除该旧实例
+
+变量名：MoveDemoStart
+GUI类型/内部类型：点 / location
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本null
+本树用途与使用前赋值：每次-gmove赋坐标(-256,0)，创建与镜头使用后清除
+
+变量名：MoveDemoTarget
+GUI类型/内部类型：点 / location
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本null
+本树用途与使用前赋值：-gmove和有效-gcheck各自重新创建(256,0)，各自使用后清除，绝不跨事件复用已释放点
+
+变量名：MoveDemoCurrent
+GUI类型/内部类型：点 / location
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本null
+本树用途与使用前赋值：有效-gcheck读取最新单位位置，距离计算后清除
+
+变量名：MoveDemoDistance
+GUI类型/内部类型：实数 / real
+GUI回读设置与保存后脚本初值：未勾自定义初值；保存脚本0
+本树用途与使用前赋值：有效-gcheck每次先写入两点间距，再比较与显示
+
+变量名：MoveDemoHasUnit
+GUI类型/内部类型：布尔 / boolean
+GUI回读设置与保存后脚本初值：明确勾选初值false；保存脚本false
+本树用途与使用前赋值：初次-gcheck走“先创建”分支；创建后置true，重复-gmove据此删除上次单位
+
+- GUI回读空字符串仍不代表勾选了自定义初值；现已读保存脚本globals证实unit及3个location均null、real=0、boolean=false，InitGlobals再次赋real=0和boolean=false。main按InitGlobals→InitCustomTriggers顺序初始化，HasUnit在首次聊天前为false。
+
+- 实际变量列表另有3个自动生成的触发句柄变量，不计为本机制6个手工业务变量；现存“简介”触发不属于下述两树。
+
+- 两触发均enabled=true、initially_off=false（规范），不是地图初始化运行；无触发级条件，无循环、无等待、无定时器、自定义代码或外部扩展函数。
+
+- 单位原始码hfoo为步兵（主管此前对象信息核验）；本说明未改对象数据。创建数量为一次CreateUnitAtLoc的一个返回单位，不存在额外数量参数。玩家来自本次聊天事件GetTriggerPlayer，不是GetTriggerUnit。
+
+- 两坐标须在可通行范围内；单位未暂停且具有可用移速，起点目标没有阻挡，运行中其他触发不干预此演示实例。独立演示已有未创建守卫、首次及一次替换后到达的有限单机证据；本段前提在你的目标图仍须重新验证，不代表严格负例/联机/4秒时限已测。
+
+【3. 触发一：MoveDemo_CreateAndMove（创建并发出移动）】
+
+以下完整树按实际节点顺序展开；括号中保留内部键。空Else明确保留；所有无参调用均标“无参数”。
+
+MoveDemo_CreateAndMove [启用；非自定义脚本；非初始关闭]
+├─事件
+│ └─输入聊天信息 (TriggerRegisterPlayerChatEvent)
+│   ├─玩家：玩家1 (Player00 / Player(0))
+│   ├─文本："-gmove"
+│   └─过滤方式：精确匹配 (ChatMatchTypeExact，含义解释)
+├─条件
+│ └─空（没有触发级条件）
+└─动作（按以下顺序）
+
+  ├─1. If / Then / Else (多项功能) (IfThenElseMultiple)
+  │ ├─If - 所有条件
+  │ │ └─布尔表达式 (OperatorCompareBoolean)
+  │ │   ├─表达式A：MoveDemoHasUnit
+  │ │   ├─运算符：等于 (OperatorEqualENE / ==)
+  │ │   └─表达式B：true
+  │ ├─Then - 动作
+  │ │ └─删除 (RemoveUnit)
+  │ │   └─单位：MoveDemoUnit
+  │ └─Else - 动作：空
+
+  ├─2. 设置变量 (SetVariable)
+  │ ├─变量：MoveDemoStart
+  │ └─值：坐标点 (Location)
+  │   ├─X：-256.00
+  │   └─Y：0.00
+
+  ├─3. 设置变量 (SetVariable)
+  │ ├─变量：MoveDemoTarget
+  │ └─值：坐标点 (Location)
+  │   ├─X：256.00
+  │   └─Y：0.00
+
+  ├─4. 设置变量 (SetVariable)
+  │ ├─变量：MoveDemoUnit
+  │ └─值：新建单位(指定点) [R] (CreateUnitAtLoc，返回unit)
+  │   ├─玩家：触发玩家 (GetTriggerPlayer；无参数)
+  │   ├─单位类型：步兵 [hfoo]
+  │   ├─点：MoveDemoStart
+  │   └─面向角度：0.00度
+
+  ├─5. 设置变量 (SetVariable)
+  │ ├─变量：MoveDemoHasUnit
+  │ └─值：true
+
+  ├─6. 发布命令(指定点) (IssuePointOrderLoc)
+  │ ├─单位：MoveDemoUnit
+  │ ├─命令：移动 (UnitOrderMove，含义解释)
+  │ └─目标点：MoveDemoTarget
+
+  ├─7. 平移镜头(指定玩家)(限时) (PanCameraToTimedLocForPlayer)
+  │ ├─玩家：触发玩家 (GetTriggerPlayer；无参数)
+  │ ├─点：MoveDemoStart
+  │ └─持续时间：0.00秒
+
+  ├─8. 清除点 [R] (RemoveLocation)
+  │ └─点：MoveDemoStart
+
+  ├─9. 清除点 [R] (RemoveLocation)
+  │ └─点：MoveDemoTarget
+
+  └─10. 对玩家组显示文本消息(自动限时) (DisplayTextToForce)
+    ├─玩家组：所有玩家 (GetPlayersAll；无参数)
+    └─文字：静态字符串（实际回读TRIGSTR_003；已由保存后WTS核对展开）
+      "MOVE_DEMO: issued move. Wait 4 seconds, then type -gcheck. Repeating -gmove replaces the previous demo unit."
+
+- 提示中文含义：已发移动命令；请玩家等待约4秒再输入-gcheck；重复-gmove会替换先前演示单位。树内没有等待4秒动作，也没有4秒后自动检查的定时器。
+
+- 每次-gmove最先删除上次MoveDemoUnit，然后创建新单位并把返回值直接绑定，之后下令。不是保留旧单位再同时管理两个，不使用“最后创建单位”。
+
+- 镜头只用于帮助观察起点；持续0秒不等于跟随单位，也不保证目标进入视野。下令与创建不应套进本地玩家专属分支。
+
+【4. 触发二：MoveDemo_CheckArrival（检查最新单位当前距离）】
+
+MoveDemo_CheckArrival [启用；非自定义脚本；非初始关闭]
+├─事件
+│ └─输入聊天信息 (TriggerRegisterPlayerChatEvent)
+│   ├─玩家：玩家1 (Player00 / Player(0))
+│   ├─文本："-gcheck"
+│   └─过滤方式：精确匹配 (ChatMatchTypeExact，含义解释)
+├─条件
+│ └─空（没有触发级条件）
+└─动作
+
+  └─If / Then / Else (多项功能) (IfThenElseMultiple)
+    ├─If - 所有条件
+    │ └─布尔表达式 (OperatorCompareBoolean)
+    │   ├─表达式A：MoveDemoHasUnit
+    │   ├─运算符：等于 (OperatorEqualENE / ==)
+    │   └─表达式B：true
+    ├─Then - 动作（按以下顺序）
+    │ ├─1. 设置变量 (SetVariable)
+    │ │ ├─变量：MoveDemoCurrent
+    │ │ └─值：单位位置 (GetUnitLoc)
+    │ │   └─单位：MoveDemoUnit
+    │ ├─2. 设置变量 (SetVariable)
+    │ │ ├─变量：MoveDemoTarget
+    │ │ └─值：坐标点 (Location)
+    │ │   ├─X：256.00
+    │ │   └─Y：0.00
+    │ ├─3. 设置变量 (SetVariable)
+    │ │ ├─变量：MoveDemoDistance
+    │ │ └─值：两点间距 (DistanceBetweenPoints)
+    │ │   ├─第一个点：MoveDemoCurrent
+    │ │   └─第二个点：MoveDemoTarget
+    │ ├─4. If / Then / Else (多项功能) (IfThenElseMultiple)
+    │ │ ├─If - 所有条件
+    │ │ │ └─实数比较 (OperatorCompareReal；title为“实数”)
+    │ │ │   ├─第一个值：MoveDemoDistance
+    │ │ │   ├─运算符：小于或等于 (OperatorLessEq / <=)
+    │ │ │   └─第二个值：64.00
+    │ │ ├─Then - 动作
+    │ │ │ └─对玩家组显示文本消息(自动限时) (DisplayTextToForce)
+    │ │ │   ├─玩家组：所有玩家 (GetPlayersAll；无参数)
+    │ │ │   └─文字：连接字符串 Lv2 (OperatorString)
+    │ │ │     ├─字符串1："MOVE_DEMO PASS distance="
+    │ │ │     └─字符串2：转换实数为字符串 (R2S)
+    │ │ │       └─实数：MoveDemoDistance
+    │ │ └─Else - 动作
+    │ │   └─对玩家组显示文本消息(自动限时) (DisplayTextToForce)
+    │ │     ├─玩家组：所有玩家 (GetPlayersAll；无参数)
+    │ │     └─文字：连接字符串 Lv2 (OperatorString)
+    │ │       ├─字符串1："MOVE_DEMO NOT_ARRIVED distance="
+    │ │       └─字符串2：转换实数为字符串 (R2S)
+    │ │         └─实数：MoveDemoDistance
+    │ ├─5. 清除点 [R] (RemoveLocation)
+    │ │ └─点：MoveDemoCurrent
+    │ └─6. 清除点 [R] (RemoveLocation)
+    │   └─点：MoveDemoTarget
+    └─Else - 动作
+      └─对玩家组显示文本消息(自动限时) (DisplayTextToForce)
+        ├─玩家组：所有玩家 (GetPlayersAll；无参数)
+        └─文字：静态字符串（实际回读TRIGSTR_004；已由保存后WTS核对展开）
+          "MOVE_DEMO: first type -gmove."
+
+- 外层Else中文含义：请先输入-gmove。本分支不读取单位、不创建点、不算距离，也没有清理未创建点。
+
+- 外层Then的两次清点在内层If之后，故内层PASS/NOT_ARRIVED两个分支都会清理这两个本次新点。显示用的距离是实数，不依赖之后已释放的点。
+
+- 没有到点事件、寻路轨迹记录、存活检查、命令状态检查或自动重发移动；-gcheck只是读取当前单位位置。
+
+【5. 生命周期、边界与本次相较旧草案的变化】
+
+1. 单位身份：直接保存CreateUnitAtLoc返回值，避免依赖全局“最后创建单位”；这是原数据库ID1212/JASS3902及GUI案例242/410支持的返回绑定结构，但本题双触发是新增设计，不是原案例整套照搬。
+
+2. 实例策略：第一次HasUnit=false不删；创建后置true；第二次-gmove删旧再建、覆盖MoveDemoUnit。旧单位被删除，不会留下尸体。不是每玩家数组、单位组或并发多实例方案；不要承诺旧单位仍继续受本模块管理。
+
+3. 点策略：每个-gmove创建2点并清除2点；每个HasUnit=true的-gcheck创建当前点与目标点并清除2点。HasUnit=false的-gcheck不创建点。没有新增区域或自建玩家组，不添加DestroyForce(GetPlayersAll())。静态清点匹配不等于已实测无内存泄漏。
+
+4. 已清除的点变量并未在实际树中设为空；本说明不补加节点。安全使用依赖每次先重新赋点、当前树无等待、其它触发不读取这些已释放点。
+
+5. HasUnit表示本模块曾执行创建后的标记，并不等价于创建返回非空/单位还存活/还存在。若创建失败、外部删除或杀死单位，这两树没有错误分支；创建期间由其它触发重入、全局变量争用也未设计防护。本例不应直接升格为生产系统。
+
+6. PASS distance<=64仅表示输入-gcheck时单位位置距固定点(256,0)不超过64；未检查起点、运动持续时间、轨迹、命令是否真正被执行、是否被瞬移。NOT_ARRIVED同样不能单独判定代码错：可能太早检查、阻路、暂停、移速或其他触发干扰。
+
+7. 指令注册仅P1精确-gmove/-gcheck；-gmoveX、-gcheckX或P2输入不属于此事件。文本向所有玩家显示不意味着所有玩家都能触发。联机同步未由本专员实测。
+
+【应自行核验的操作顺序】
+
+1. 建立全部六个全局非数组变量和两棵启用触发，逐参数核对；从最终GUI重新生成脚本并编译，不以抄录文本代替。
+
+2. 首次输入-gcheck应提示先创建；输入-gmove观察起点和移动过程，再约4秒后输入-gcheck。树内没有自动等待和自动检测。
+
+3. 重复-gmove应删除旧实例并检查新实例；-gmoveX/-gcheckX不应触发。当前演示仅一个玩家槽，玩家2和双人联机不能在该夹具直接验收。
+
+4. PASS只证明检查时刻距离<=64，不证明起点、耗时、移动轨迹或没有瞬移；NOT_ARRIVED先区分太早检查、阻路、暂停、移速或其它触发干预。
+
+5. 未覆盖创建失败、外部移除/死亡、重入、全局争用、并发多单位、联机；若需求不同请提供实际版本及完整触发，不能套用本例得出故障结论。
+
+全文结束。仅完整示例文本；本地游戏已测不等于目标地图已测，不表示附件已投递或作者问题已解决。
